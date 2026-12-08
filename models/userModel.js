@@ -1,19 +1,16 @@
-const pool = require('../config/db');
+// Simulación de base de datos en memoria para Usuarios
+let users = [];
 
-const userModel = {
-    // Buscar usuario por correo (Sentencia Preparada)
-    findByEmail: async (email) => {
-        const query = 'SELECT * FROM usuarios WHERE email = ?';
-        const [rows] = await pool.execute(query, [email]);
-        return rows[0];
-    },
+const User = {
+  create: async (username, password) => {
+    const newUser = { id: users.length + 1, username, password };
+    users.push(newUser);
+    return newUser;
+  },
 
-    // Registrar un nuevo usuario con contraseña encriptada (Sentencia Preparada)
-    create: async (nombre, email, passwordHash) => {
-        const query = 'INSERT INTO usuarios (nombre, email, password) VALUES (?, ?, ?)';
-        const [result] = await pool.execute(query, [nombre, email, passwordHash]);
-        return result.insertId;
-    }
+  findByUsername: async (username) => {
+    return users.find(user => user.username === username) || null;
+  }
 };
 
-module.exports = userModel;
+exports.User = User; // O module.exports = User; según lo tengas configurado
