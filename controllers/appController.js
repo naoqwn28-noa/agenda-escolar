@@ -1,107 +1,57 @@
-const taskModel = require('../models/taskModel');
+// Almacenamiento en memoria RAM para tareas
+let tasks = [];
+let nextId = 1;
 
-const appController = {
-    // Mostrar el dashboard principal con los botones de libreta
-    getDashboard: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const userName = req.session.userName;
-            const tasks = await taskModel.getByUserId(userId);
-
-            res.render('dashboard', { userName, taskCount: tasks.length, error: null });
-        } catch (error) {
-            next(error);
-        }
+const taskModel = {
+    getByUserId: async (userId) => {
+        return tasks.filter(task => String(task.userId) === String(userId));
     },
 
-    // Mostrar únicamente la lista de tareas pendientes
-    getTasksView: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const userName = req.session.userName;
-            const tasks = await taskModel.getByUserId(userId);
-
-            res.render('apps/tasks', { userName, tasks, error: null });
-        } catch (error) {
-            next(error);
-        }
+    getAll: async () => {
+        return tasks;
     },
 
-    // Mostrar formulario independiente para agregar una tarea nueva
-    getNewTaskView: async (req, res, next) => {
-        try {
-            const userName = req.session.userName;
-            res.render('apps/new-task', { userName, error: null });
-        } catch (error) {
-            next(error);
-        }
+    getById: async (id, userId) => {
+        return tasks.find(
+            task => String(task.id) === String(id) && String(task.userId) === String(userId)
+        ) || null;
     },
 
-    // Guardar una nueva tarea y redirigir a la libreta de pendientes
-    createTask: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const { titulo, descripcion, fecha_limite } = req.body;
-
-            if (!titulo) {
-                return res.redirect('/tasks/new');
-            }
-
-            await taskModel.create(userId, titulo, descripcion, fecha_limite);
-            res.redirect('/tasks');
-        } catch (error) {
-            next(error);
-        }
+    create: async (userId, titulo, descripcion = '', fecha_limite = '') => {
+        const newTask = {
+            id: nextId++,
+            userId,
+            titulo,
+            descripcion,
+            fecha_limite,
+            completada: false
+        };
+        tasks.push(newTask);
+        return newTask;
     },
 
-    // Mostrar formulario para editar una tarea existente
-    getEditTaskView: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const taskId = req.params.id;
-            const userName = req.session.userName;
+    update: async (id, userId, titulo, descripcion = '', fecha_limite = '') => {
+        const index = tasks.findIndex(
+            task => String(task.id) === String(id) && String(task.userId) === String(userId)
+        );
+        if (index === -1) return null;
 
-            const task = await taskModel.getById(taskId, userId);
-            if (!task) {
-                return res.redirect('/tasks');
-            }
-
-            res.render('apps/edit-task', { userName, task, error: null });
-        } catch (error) {
-            next(error);
-        }
+        tasks[index] = {
+            ...tasks[index],
+            titulo,
+            descripcion,
+            fecha_limite
+        };
+        return tasks[index];
     },
 
-    // Guardar los cambios de la tarea editada
-    updateTask: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const taskId = req.params.id;
-            const { titulo, descripcion, fecha_limite } = req.body;
-
-            if (!titulo) {
-                return res.redirect(`/tasks/edit/${taskId}`);
-            }
-
-            await taskModel.update(taskId, userId, titulo, descripcion, fecha_limite);
-            res.redirect('/tasks');
-        } catch (error) {
-            next(error);
-        }
-    },
-
-    // Eliminar tarea de forma segura
-    deleteTask: async (req, res, next) => {
-        try {
-            const userId = req.session.userId;
-            const taskId = req.params.id;
-
-            await taskModel.delete(taskId, userId);
-            res.redirect('/tasks');
-        } catch (error) {
-            next(error);
-        }
+    delete: async (id, userId) => {
+        const initialLength = tasks.length;
+        tasks = tasks.filter(
+            task => !(String(task.id) === String(id) && String(task.userId) === String(userId))
+        );
+        return tasks.length < initialLength;
     }
 };
 
-module.exports = appController;
+module.exports = taskModel;

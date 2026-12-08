@@ -1,16 +1,25 @@
-// Simulación de base de datos en memoria para Usuarios
+// Almacenamiento en memoria RAM para usuarios
 let users = [];
+let nextId = 1;
 
-const User = {
-  create: async (username, password) => {
-    const newUser = { id: users.length + 1, username, password };
-    users.push(newUser);
-    return newUser;
-  },
+const userModel = {
+    findByEmail: async (email) => {
+        if (!email) return null;
+        return users.find(
+            user => user.email.toLowerCase() === String(email).toLowerCase()
+        ) || null;
+    },
 
-  findByUsername: async (username) => {
-    return users.find(user => user.username === username) || null;
-  }
+    create: async (nombre, email, passwordHash) => {
+        const newUser = {
+            id: nextId++,
+            nombre,
+            email,
+            password: passwordHash
+        };
+        users.push(newUser);
+        return newUser;
+    }
 };
 
-exports.User = User; // O module.exports = User; según lo tengas configurado
+module.exports = userModel;

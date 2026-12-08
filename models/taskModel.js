@@ -1,21 +1,57 @@
-// Simulación de base de datos en memoria para Tareas
+// Almacenamiento en memoria RAM para tareas
 let tasks = [];
+let nextId = 1;
 
-const Task = {
-  getAll: async () => {
-    return tasks;
-  },
+const taskModel = {
+    getByUserId: async (userId) => {
+        return tasks.filter(task => String(task.userId) === String(userId));
+    },
 
-  create: async (title, description) => {
-    const newTask = { id: tasks.length + 1, title, description, completed: false };
-    tasks.push(newTask);
-    return newTask;
-  },
+    getAll: async () => {
+        return tasks;
+    },
 
-  delete: async (id) => {
-    tasks = tasks.filter(task => task.id != id);
-    return true;
-  }
+    getById: async (id, userId) => {
+        return tasks.find(
+            task => String(task.id) === String(id) && String(task.userId) === String(userId)
+        ) || null;
+    },
+
+    create: async (userId, titulo, descripcion = '', fecha_limite = '') => {
+        const newTask = {
+            id: nextId++,
+            userId,
+            titulo,
+            descripcion,
+            fecha_limite,
+            completada: false
+        };
+        tasks.push(newTask);
+        return newTask;
+    },
+
+    update: async (id, userId, titulo, descripcion = '', fecha_limite = '') => {
+        const index = tasks.findIndex(
+            task => String(task.id) === String(id) && String(task.userId) === String(userId)
+        );
+        if (index === -1) return null;
+
+        tasks[index] = {
+            ...tasks[index],
+            titulo,
+            descripcion,
+            fecha_limite
+        };
+        return tasks[index];
+    },
+
+    delete: async (id, userId) => {
+        const initialLength = tasks.length;
+        tasks = tasks.filter(
+            task => !(String(task.id) === String(id) && String(task.userId) === String(userId))
+        );
+        return tasks.length < initialLength;
+    }
 };
 
-exports.Task = Task; // O module.exports = Task; según lo tengas configurado
+module.exports = taskModel;
