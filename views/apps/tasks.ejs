@@ -34,7 +34,8 @@
                                         <p><%= task.descripcion %></p>
                                     <% } %>
                                     <% if (task.fecha_limite) { %>
-                                        <small>📅 Fecha límite: <%= task.fecha_limite.toISOString().split('T')[0] %></small>
+                                        <% const fechaFormateada = typeof task.fecha_limite === 'string' ? task.fecha_limite.split('T')[0] : new Date(task.fecha_limite).toISOString().split('T')[0]; %>
+                                        <small>📅 Fecha límite: <%= fechaFormateada %></small>
                                     <% } %>
                                 </div>
                                 <div class="task-actions" style="display: flex; gap: 8px;">
