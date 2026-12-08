@@ -12,6 +12,9 @@ const errorHandler = require('./middlewares/errorHandler');
 const app = express();
 const PORT = process.env.PORT || 3005;
 
+// Confiar en el proxy reverso de Render para sesiones/cookies
+app.set('trust proxy', 1);
+
 // Configuración del motor de vistas EJS
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -27,9 +30,10 @@ app.use(session({
     secret: process.env.SESSION_SECRET || 'secreto_super_seguro',
     resave: false,
     saveUninitialized: false,
-    cookie: { 
-        secure: false,
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
