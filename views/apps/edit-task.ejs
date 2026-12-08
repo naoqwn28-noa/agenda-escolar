@@ -24,7 +24,8 @@
             <form action="/tasks/edit/<%= task.id %>" method="POST" class="task-form">
                 <input type="text" name="titulo" required value="<%= task.titulo %>" placeholder="Título de la tarea...">
                 <input type="text" name="descripcion" value="<%= task.descripcion || '' %>" placeholder="Descripción breve...">
-                <input type="date" name="fecha_limite" value="<%= task.fecha_limite ? task.fecha_limite.toISOString().split('T')[0] : '' %>">
+                <% const fechaInput = task.fecha_limite ? (typeof task.fecha_limite === 'string' ? task.fecha_limite.split('T')[0] : new Date(task.fecha_limite).toISOString().split('T')[0]) : ''; %>
+                <input type="date" name="fecha_limite" value="<%= fechaInput %>">
                 <button type="submit" class="btn-success" style="background-color: #ffc107; color: #333;">Guardar Cambios</button>
             </form>
         </section>
