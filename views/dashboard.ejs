@@ -9,7 +9,7 @@
         .desk-grid {
             display: flex;
             justify-content: center;
-            gap: 35px;
+            gap: 28px;
             flex-wrap: wrap;
             margin-top: 30px;
         }
@@ -18,8 +18,8 @@
             border: 1px solid #e2e8f0;
             border-left: 14px solid #667eea;
             border-radius: 14px;
-            padding: 35px 30px;
-            width: 280px;
+            padding: 30px 24px;
+            width: 265px;
             text-align: center;
             text-decoration: none;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
@@ -27,20 +27,26 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
         .notebook-btn.green-spine {
             border-left-color: #28a745;
+        }
+        .notebook-btn.indigo-spine {
+            border-left-color: #4c51bf;
+        }
+        .notebook-btn.purple-spine {
+            border-left-color: #6b46c1;
         }
         .notebook-btn:hover {
             transform: translateY(-6px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
         }
         .nb-icon {
-            font-size: 54px;
+            font-size: 48px;
         }
         .nb-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             color: #2d3748;
         }
@@ -60,6 +66,23 @@
         .nb-badge.green {
             background-color: #28a745;
         }
+        .nb-badge.indigo {
+            background-color: #4c51bf;
+        }
+        .nb-badge.purple {
+            background-color: #6b46c1;
+        }
+        body.tema-dark .notebook-btn {
+            background: #1e2433;
+            border-color: #2d3748;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+        body.tema-dark .nb-title {
+            color: #f7fafc;
+        }
+        body.tema-dark .nb-desc {
+            color: #cbd5e0;
+        }
         /* Animación de Kirby flotando */
         .kirby-mascot {
             width: 68px;
@@ -74,11 +97,17 @@
         }
     </style>
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body <%= typeof tema !== 'undefined' && tema === 'dark' ? 'tema-dark' : '' %>">
     <header class="dashboard-header">
         <h1>📖 Agenda Escolar & Web Apps</h1>
         <div class="user-info">
             <span>Hola, <strong><%= userName %></strong></span>
+            <form action="/preferences/theme" method="POST" style="display: inline; margin: 0;">
+                <input type="hidden" name="theme" value="<%= typeof tema !== 'undefined' && tema === 'dark' ? 'light' : 'dark' %>">
+                <button type="submit" class="btn-theme">
+                    <%= typeof tema !== 'undefined' && tema === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Oscuro' %>
+                </button>
+            </form>
             <a href="/logout" class="btn-logout">Cerrar Sesión</a>
         </div>
     </header>
@@ -97,7 +126,7 @@
                     <!-- Ojos -->
                     <path fill="#1a1a1a" d="M6 5h1v3H6V5zm3 0h1v3H9V5z"/>
                     <!-- Brillo de ojos -->
-                    <path fill="#ffffff" d="M6 5h1v1H6V5zm3 5h1v1H9V5z"/>
+                    <path fill="#ffffff" d="M6 5h1v1H6V5zm3 0h1v1H9V5z"/>
                     <!-- Mejillas sonrojadas -->
                     <path fill="#ff4d88" d="M4 8h2v1H4V8zm6 0h2v1h-2V8z"/>
                     <!-- Boca -->
@@ -108,23 +137,43 @@
             </div>
 
             <h2>Mi Escritorio</h2>
-            <p class="subtitle">¡Hola de nuevo! Selecciona qué sección deseas abrir:</p>
+            <p class="subtitle">¡Hola de nuevo! Selecciona qué aplicación deseas abrir:</p>
         </section>
 
         <div class="desk-grid">
-            <!-- Botón 1: Libreta de Tareas Pendientes -->
+            <!-- Web App 1: Libreta de Tareas Pendientes -->
             <a href="/tasks" class="notebook-btn">
                 <div class="nb-icon">📔</div>
                 <div class="nb-title">Libreta de Pendientes</div>
-                <div class="nb-desc">Revisa, edita o elimina tus tareas guardadas</div>
+                <div class="nb-desc">Filtra, crea, edita o elimina tus tareas guardadas</div>
                 <span class="nb-badge"><%= taskCount %> pendientes</span>
             </a>
 
-            <!-- Botón 2: Agregar Nueva Tarea -->
+            <!-- Web App 2: Calculadora de Promedio -->
+            <a href="/grades" class="notebook-btn indigo-spine">
+                <div class="nb-icon">📊</div>
+                <div class="nb-title">Calculadora de Promedio</div>
+                <div class="nb-desc">Registra materias y calcula tu promedio ponderado</div>
+                <span class="nb-badge indigo">
+                    <%= typeof average !== 'undefined' && average !== null ? 'Prom: ' + average : (typeof gradeCount !== 'undefined' ? gradeCount + ' materias' : 'Calcular') %>
+                </span>
+            </a>
+
+            <!-- Web App 3: Simulador de Carga de Estudio -->
+            <a href="/simulator" class="notebook-btn purple-spine">
+                <div class="nb-icon">⏱️</div>
+                <div class="nb-title">Simulador de Estudio</div>
+                <div class="nb-desc">Calcula horas diarias según tareas, días y dificultad</div>
+                <span class="nb-badge purple">
+                    <%= typeof simulation !== 'undefined' && simulation ? simulation.hoursPerDay + ' h/día' : 'Simular' %>
+                </span>
+            </a>
+
+            <!-- Acceso rápido para agregar tarea -->
             <a href="/tasks/new" class="notebook-btn green-spine">
                 <div class="nb-icon">✍️</div>
                 <div class="nb-title">Agregar Tarea</div>
-                <div class="nb-desc">Anota un nuevo pendiente en tu libreta</div>
+                <div class="nb-desc">Anota un nuevo pendiente directo en tu libreta</div>
                 <span class="nb-badge green">+ Crear nueva</span>
             </a>
         </div>
