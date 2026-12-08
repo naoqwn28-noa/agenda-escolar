@@ -25,6 +25,13 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Middleware de preferencia de tema mediante cookie visible con expiración
+app.use((req, res, next) => {
+    const temaActual = req.cookies.agenda_tema === 'dark' ? 'dark' : 'light';
+    res.locals.tema = temaActual;
+    next();
+});
+
 // Configuración de sesiones
 app.use(session({
     secret: process.env.SESSION_SECRET || 'secreto_super_seguro',
@@ -37,6 +44,19 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
+
+// --- PREFERENCIAS / COOKIES ---
+app.post('/preferences/theme', (req, res) => {
+    const temaSeleccionado = req.body.theme === 'dark' ? 'dark' : 'light';
+    res.cookie('agenda_tema', temaSeleccionado, {
+        maxAge: 1000 * 60 * 60 * 24 * 7, // Expira en 7 días
+        httpOnly: false,
+        sameSite: 'lax',
+        path: '/'
+    });
+    const redirigirA = req.get('Referer') || '/dashboard';
+    res.redirect(redirigirA);
+});
 
 // --- RUTAS PÚBLICAS ---
 app.get('/', (req, res) => res.render('auth/login', { error: null }));

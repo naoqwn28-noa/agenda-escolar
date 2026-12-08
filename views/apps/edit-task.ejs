@@ -6,11 +6,17 @@
     <title>Editar Tarea - Agenda Escolar</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body <%= typeof tema !== 'undefined' && tema === 'dark' ? 'tema-dark' : '' %>">
     <header class="dashboard-header">
         <h1>✏️ Editar Tarea</h1>
         <div class="user-info">
             <span>Hola, <strong><%= userName %></strong></span>
+            <form action="/preferences/theme" method="POST" style="display: inline; margin: 0;">
+                <input type="hidden" name="theme" value="<%= typeof tema !== 'undefined' && tema === 'dark' ? 'light' : 'dark' %>">
+                <button type="submit" class="btn-theme">
+                    <%= typeof tema !== 'undefined' && tema === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Oscuro' %>
+                </button>
+            </form>
             <a href="/tasks" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver a la Libreta</a>
             <a href="/logout" class="btn-logout">Cerrar Sesión</a>
         </div>

@@ -9,6 +9,7 @@
 body {
     background-color: #f4f7f6;
     color: #333;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Pantallas de autenticación (Login y Registro) */
@@ -123,6 +124,8 @@ body {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .dashboard-header h1 {
@@ -133,7 +136,24 @@ body {
 .user-info {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-theme {
+    padding: 7px 13px;
+    background-color: #e9ecef;
+    color: #222;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.btn-theme:hover {
+    background-color: #dde2e6;
 }
 
 .btn-logout {
@@ -298,4 +318,66 @@ body {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+}
+
+/* =========================================================
+   MODO OSCURO (activado mediante cookie agenda_tema = 'dark')
+   ========================================================= */
+body.tema-dark {
+    background-color: #12151c;
+    color: #e6eaf2;
+}
+
+body.tema-dark .dashboard-header {
+    background-color: #1b202c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+body.tema-dark .dashboard-header h1,
+body.tema-dark .user-info,
+body.tema-dark .task-section h2,
+body.tema-dark .task-details strong,
+body.tema-dark .notebook-content h3 {
+    color: #f1f5f9;
+}
+
+body.tema-dark .task-section {
+    background-color: #1b202c;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.tema-dark .subtitle,
+body.tema-dark .task-details p,
+body.tema-dark .no-tasks,
+body.tema-dark .notebook-content p {
+    color: #b0b8c8;
+}
+
+body.tema-dark .task-details small {
+    color: #8b95a8;
+}
+
+body.tema-dark .task-item {
+    border-bottom-color: #2a3142;
+}
+
+body.tema-dark .task-form input {
+    background-color: #242b3b;
+    color: #f1f5f9;
+    border-color: #3b455e;
+}
+
+body.tema-dark .btn-theme {
+    background-color: #2b3346;
+    color: #f8fafc;
+    border-color: #46526e;
+}
+
+body.tema-dark .btn-theme:hover {
+    background-color: #364058;
+}
+
+body.tema-dark .notebook-item {
+    background: linear-gradient(135deg, #1b202c 0%, #222938 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
