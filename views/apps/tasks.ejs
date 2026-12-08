@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreta de Pendientes - Agenda Escolar</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <header class="dashboard-header">
+        <h1>📔 Libreta de Pendientes</h1>
+        <div class="user-info">
+            <span>Hola, <strong><%= userName %></strong></span>
+            <a href="/tasks/new" class="btn-success" style="padding: 7px 14px; font-size: 13px; text-decoration: none; border-radius: 5px;">+ Agregar Tarea</a>
+            <a href="/dashboard" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver al Escritorio</a>
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main" style="max-width: 750px;">
+        <section class="task-section" style="border-left: 8px solid #667eea;">
+            <h2>📋 Mis Tareas Guardadas</h2>
+            
+            <div class="task-list" style="margin-top: 20px;">
+                <% if (tasks.length === 0) { %>
+                    <p class="no-tasks">Tu libreta está vacía. ¡Haz clic en "+ Agregar Tarea" para anotar tu primer pendiente!</p>
+                <% } else { %>
+                    <ul>
+                        <% tasks.forEach(task => { %>
+                            <li class="task-item">
+                                <div class="task-details">
+                                    <strong><%= task.titulo %></strong>
+                                    <% if (task.descripcion) { %>
+                                        <p><%= task.descripcion %></p>
+                                    <% } %>
+                                    <% if (task.fecha_limite) { %>
+                                        <small>📅 Fecha límite: <%= task.fecha_limite.toISOString().split('T')[0] %></small>
+                                    <% } %>
+                                </div>
+                                <div class="task-actions" style="display: flex; gap: 8px;">
+                                    <a href="/tasks/edit/<%= task.id %>" style="padding: 6px 12px; background-color: #ffc107; color: #333; border-radius: 5px; text-decoration: none; font-size: 13px; font-weight: 600;">Editar</a>
+                                    <form action="/tasks/delete/<%= task.id %>" method="POST" style="margin: 0;">
+                                        <button type="submit" class="btn-delete">Eliminar</button>
+                                    </form>
+                                </div>
+                            </li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

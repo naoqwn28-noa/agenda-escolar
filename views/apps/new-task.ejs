@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Tarea - Agenda Escolar</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <header class="dashboard-header">
+        <h1>✍️ Nueva Tarea</h1>
+        <div class="user-info">
+            <span>Hola, <strong><%= userName %></strong></span>
+            <a href="/dashboard" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver al Escritorio</a>
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main" style="max-width: 600px;">
+        <section class="task-section" style="border-left: 8px solid #28a745;">
+            <h2>Anotar en la Libreta</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">Completa los datos de tu pendiente escolar:</p>
+            
+            <form action="/tasks" method="POST" class="task-form">
+                <input type="text" name="titulo" required placeholder="Título de la tarea o pendiente...">
+                <input type="text" name="descripcion" placeholder="Descripción breve...">
+                <input type="date" name="fecha_limite">
+                <button type="submit" class="btn-success">Guardar en la Libreta</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Tarea - Agenda Escolar</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <header class="dashboard-header">
+        <h1>✏️ Editar Tarea</h1>
+        <div class="user-info">
+            <span>Hola, <strong><%= userName %></strong></span>
+            <a href="/tasks" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver a la Libreta</a>
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main" style="max-width: 600px;">
+        <section class="task-section" style="border-left: 8px solid #ffc107;">
+            <h2>Modificar Pendiente</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">Actualiza los detalles de tu tarea:</p>
+            
+            <form action="/tasks/edit/<%= task.id %>" method="POST" class="task-form">
+                <input type="text" name="titulo" required value="<%= task.titulo %>" placeholder="Título de la tarea...">
+                <input type="text" name="descripcion" value="<%= task.descripcion || '' %>" placeholder="Descripción breve...">
+                <input type="date" name="fecha_limite" value="<%= task.fecha_limite ? task.fecha_limite.toISOString().split('T')[0] : '' %>">
+                <button type="submit" class="btn-success" style="background-color: #ffc107; color: #333;">Guardar Cambios</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

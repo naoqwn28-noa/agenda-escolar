@@ -1,0 +1,285 @@
+[2026-12-03T00:31:54.547Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:31:56.914Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:31:58.702Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:32:34.054Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:32:35.529Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:33:39.374Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:33:40.549Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:33:41.525Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:35:11.976Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:35:13.414Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:35:13.910Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:35:14.152Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:35
+    33|                         <h3>Mis Tareas</h3>
+    34|                         <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 35|                         <span class="badge-count"><%= taskCount %> pendientes</span>
+    36|                     </div>
+    37|                 </div>
+    38|             </a>
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:37:40.784Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:33
+    31|                     <h3>Mis Tareas</h3>
+    32|                     <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 33|                     <span class="badge-count"><%= taskCount %> pendientes</span>
+    34|                 </div>
+    35|             </a>
+    36| 
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:37:42.276Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:33
+    31|                     <h3>Mis Tareas</h3>
+    32|                     <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 33|                     <span class="badge-count"><%= taskCount %> pendientes</span>
+    34|                 </div>
+    35|             </a>
+    36| 
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[2026-12-03T00:37:42.587Z] - ReferenceError: C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\views\dashboard.ejs:33
+    31|                     <h3>Mis Tareas</h3>
+    32|                     <p>Ver pendientes, agregar y editar tareas.</p>
+ >> 33|                     <span class="badge-count"><%= taskCount %> pendientes</span>
+    34|                 </div>
+    35|             </a>
+    36| 
+
+taskCount is not defined
+    at eval (eval at compile (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:613:18), <anonymous>:15:26)
+    at dashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:649:23)
+    at tryHandleCache (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:247:42)
+    at ejs.renderFile [as engine] (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\ejs\lib\cjs\ejs.js:422:12)
+    at View.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\view.js:139:8)
+    at tryRender (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:627:10)
+    at Function.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\application.js:574:3)
+    at ServerResponse.render (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\node_modules\express\lib\response.js:920:7)
+    at getDashboard (C:\Users\Alumno.DESKTOP-UQ7HHSG.002\Documents\proyecto final\controllers\appController.js:11:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)

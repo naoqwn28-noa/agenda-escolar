@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agenda Escolar</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .desk-grid {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .notebook-btn {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 14px solid #667eea;
+            border-radius: 14px;
+            padding: 35px 30px;
+            width: 280px;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .notebook-btn.green-spine {
+            border-left-color: #28a745;
+        }
+        .notebook-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+        }
+        .nb-icon {
+            font-size: 54px;
+        }
+        .nb-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        .nb-desc {
+            font-size: 13px;
+            color: #718096;
+        }
+        .nb-badge {
+            background-color: #667eea;
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        .nb-badge.green {
+            background-color: #28a745;
+        }
+        /* Animación de Kirby flotando */
+        .kirby-mascot {
+            width: 68px;
+            height: 68px;
+            animation: float-mascot 1.8s ease-in-out infinite;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        @keyframes float-mascot {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <header class="dashboard-header">
+        <h1>📖 Agenda Escolar & Web Apps</h1>
+        <div class="user-info">
+            <span>Hola, <strong><%= userName %></strong></span>
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <section style="text-align: center;">
+            <!-- Kirby Pixel Art integrado en SVG (Cero errores de carga y fondo transparente) -->
+            <div class="kirby-mascot" title="¡Hola! Listo para estudiar">
+                <svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges">
+                    <!-- Contorno negro -->
+                    <path fill="#1a1a1a" d="M6 1h4v1h2v1h1v2h1v1h1v3h-1v2h-1v1h1v2h-3v1H9v-1H7v1H4v-1H2v-2h1v-1H2v-2H1V6h1V5h1V3h1V2h2V1z"/>
+                    <!-- Cuerpo rosa claro -->
+                    <path fill="#ffb7d5" d="M6 2h4v1h2v2h1v1h1v3h-1v2h-2v1H5v-1H3V9H2V6h1V5h1V3h2V2z"/>
+                    <!-- Sombra rosa -->
+                    <path fill="#ff85b3" d="M12 6h1v3h-1v2h-2v1H5v-1H4v-1h6V9h2V6z"/>
+                    <!-- Ojos -->
+                    <path fill="#1a1a1a" d="M6 5h1v3H6V5zm3 0h1v3H9V5z"/>
+                    <!-- Brillo de ojos -->
+                    <path fill="#ffffff" d="M6 5h1v1H6V5zm3 5h1v1H9V5z"/>
+                    <!-- Mejillas sonrojadas -->
+                    <path fill="#ff4d88" d="M4 8h2v1H4V8zm6 0h2v1h-2V8z"/>
+                    <!-- Boca -->
+                    <path fill="#d62828" d="M7 9h2v1H7V9z"/>
+                    <!-- Zapatitos rojos -->
+                    <path fill="#e63946" d="M3 12h3v2H3v-2zm7 0h3v2h-3v-2z"/>
+                </svg>
+            </div>
+
+            <h2>Mi Escritorio</h2>
+            <p class="subtitle">¡Hola de nuevo! Selecciona qué sección deseas abrir:</p>
+        </section>
+
+        <div class="desk-grid">
+            <!-- Botón 1: Libreta de Tareas Pendientes -->
+            <a href="/tasks" class="notebook-btn">
+                <div class="nb-icon">📔</div>
+                <div class="nb-title">Libreta de Pendientes</div>
+                <div class="nb-desc">Revisa, edita o elimina tus tareas guardadas</div>
+                <span class="nb-badge"><%= taskCount %> pendientes</span>
+            </a>
+
+            <!-- Botón 2: Agregar Nueva Tarea -->
+            <a href="/tasks/new" class="notebook-btn green-spine">
+                <div class="nb-icon">✍️</div>
+                <div class="nb-title">Agregar Tarea</div>
+                <div class="nb-desc">Anota un nuevo pendiente en tu libreta</div>
+                <span class="nb-badge green">+ Crear nueva</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
