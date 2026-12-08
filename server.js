@@ -70,12 +70,23 @@ app.get('/logout', authController.logout);
 
 // --- RUTAS PRIVADAS ---
 app.get('/dashboard', authMiddleware, appController.getDashboard);
+
+// Web App 1: Libreta de Tareas
 app.get('/tasks', authMiddleware, appController.getTasksView);
 app.get('/tasks/new', authMiddleware, appController.getNewTaskView);
 app.post('/tasks', authMiddleware, appController.createTask);
 app.get('/tasks/edit/:id', authMiddleware, appController.getEditTaskView);
 app.post('/tasks/edit/:id', authMiddleware, appController.updateTask);
 app.post('/tasks/delete/:id', authMiddleware, appController.deleteTask);
+
+// Web App 2: Calculadora de Promedio
+app.get('/grades', authMiddleware, appController.getGradesView);
+app.post('/grades/add', authMiddleware, appController.addGrade);
+app.post('/grades/delete/:id', authMiddleware, appController.deleteGrade);
+
+// Web App 3: Simulador de Carga de Estudio
+app.get('/simulator', authMiddleware, appController.getSimulatorView);
+app.post('/simulator', authMiddleware, appController.calculateSimulation);
 
 // Middleware global de manejo de errores
 app.use(errorHandler);

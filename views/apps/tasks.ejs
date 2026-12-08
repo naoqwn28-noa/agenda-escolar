@@ -6,11 +6,19 @@
     <title>Libreta de Pendientes - Agenda Escolar</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body <%= typeof tema !== 'undefined' && tema === 'dark' ? 'tema-dark' : '' %>">
     <header class="dashboard-header">
         <h1>📔 Libreta de Pendientes</h1>
         <div class="user-info">
             <span>Hola, <strong><%= userName %></strong></span>
+            <form action="/preferences/theme" method="POST" style="display: inline; margin: 0;">
+                <input type="hidden" name="theme" value="<%= typeof tema !== 'undefined' && tema === 'dark' ? 'light' : 'dark' %>">
+                <button type="submit" class="btn-theme">
+                    <%= typeof tema !== 'undefined' && tema === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Oscuro' %>
+                </button>
+            </form>
+            <a href="/grades" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #4c51bf; width: auto;">📊 Promedios</a>
+            <a href="/simulator" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #6b46c1; width: auto;">⏱️ Simulador</a>
             <a href="/tasks/new" class="btn-success" style="padding: 7px 14px; font-size: 13px; text-decoration: none; border-radius: 5px;">+ Agregar Tarea</a>
             <a href="/dashboard" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver al Escritorio</a>
             <a href="/logout" class="btn-logout">Cerrar Sesión</a>
@@ -20,10 +28,30 @@
     <main class="dashboard-main" style="max-width: 750px;">
         <section class="task-section" style="border-left: 8px solid #667eea;">
             <h2>📋 Mis Tareas Guardadas</h2>
+
+            <form action="/tasks" method="GET" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                <input
+                    type="text"
+                    name="q"
+                    value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                    placeholder="Filtrar por título o descripción..."
+                    style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;"
+                >
+                <button type="submit" class="btn-primary" style="width: auto; padding: 9px 16px; font-size: 14px;">Filtrar</button>
+                <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+                    <a href="/tasks" style="padding: 9px 14px; background-color: #e9ecef; color: #333; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;">Limpiar</a>
+                <% } %>
+            </form>
             
             <div class="task-list" style="margin-top: 20px;">
                 <% if (tasks.length === 0) { %>
-                    <p class="no-tasks">Tu libreta está vacía. ¡Haz clic en "+ Agregar Tarea" para anotar tu primer pendiente!</p>
+                    <p class="no-tasks">
+                        <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+                            No se encontraron tareas que coincidan con "<%= searchQuery %>".
+                        <% } else { %>
+                            Tu libreta está vacía. ¡Haz clic en "+ Agregar Tarea" para anotar tu primer pendiente!
+                        <% } %>
+                    </p>
                 <% } else { %>
                     <ul>
                         <% tasks.forEach(task => { %>

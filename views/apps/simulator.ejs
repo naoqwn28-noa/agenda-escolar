@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Carga de Estudio - Agenda Escolar</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body <%= typeof tema !== 'undefined' && tema === 'dark' ? 'tema-dark' : '' %>">
+    <header class="dashboard-header">
+        <h1>⏱️ Simulador de Carga de Estudio</h1>
+        <div class="user-info">
+            <span>Hola, <strong><%= userName %></strong></span>
+            <form action="/preferences/theme" method="POST" style="display: inline; margin: 0;">
+                <input type="hidden" name="theme" value="<%= typeof tema !== 'undefined' && tema === 'dark' ? 'light' : 'dark' %>">
+                <button type="submit" class="btn-theme">
+                    <%= typeof tema !== 'undefined' && tema === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Oscuro' %>
+                </button>
+            </form>
+            <a href="/tasks" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #667eea; width: auto;">📔 Tareas</a>
+            <a href="/grades" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #4c51bf; width: auto;">📊 Promedios</a>
+            <a href="/dashboard" class="btn-primary" style="padding: 7px 14px; font-size: 13px; text-decoration: none; background-color: #555; width: auto;">← Volver al Escritorio</a>
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main" style="max-width: 750px;">
+        <section class="task-section" style="border-left: 8px solid #6b46c1;">
+            <h2>📅 Planificador y Simulador de Horas</h2>
+            <p class="subtitle" style="margin-bottom: 18px;">
+                Tareas registradas en tu libreta: <strong><%= pendingTasksCount %></strong>. Ajusta los parámetros para simular cuántas horas necesitas estudiar.
+            </p>
+
+            <% if (error) { %>
+                <div class="alert-error"><%= error %></div>
+            <% } %>
+
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+                <div style="flex: 1; min-width: 180px; padding: 16px; border-radius: 8px; border: 1px solid #d0d7de;">
+                    <small style="opacity: 0.8;">Horas por Día</small>
+                    <div style="font-size: 28px; font-weight: 700; margin-top: 4px;">
+                        <%= simulation.hoursPerDay %> h
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 180px; padding: 16px; border-radius: 8px; border: 1px solid #d0d7de;">
+                    <small style="opacity: 0.8;">Total Estimado</small>
+                    <div style="font-size: 28px; font-weight: 700; margin-top: 4px;">
+                        <%= simulation.totalHours %> h
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 180px; padding: 16px; border-radius: 8px; border: 1px solid #d0d7de;">
+                    <small style="opacity: 0.8;">Días Disponibles</small>
+                    <div style="font-size: 28px; font-weight: 700; margin-top: 4px;">
+                        <%= simulation.daysAvailable %> d
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 14px 16px; border-radius: 8px; border-left: 4px solid #6b46c1; margin-bottom: 22px;">
+                <strong>Recomendación:</strong> <%= simulation.recommendation %>
+            </div>
+
+            <form action="/simulator" method="POST" class="task-form">
+                <label style="font-weight: 600; font-size: 14px;">Cantidad de tareas a simular</label>
+                <input type="number" name="taskCount" min="0" required value="<%= simulation.taskCount %>">
+
+                <label style="font-weight: 600; font-size: 14px;">Horas estimadas por tarea</label>
+                <input type="number" name="hoursPerTask" step="0.25" min="0.25" required value="<%= simulation.hoursPerTask %>">
+
+                <label style="font-weight: 600; font-size: 14px;">Días disponibles hasta la entrega</label>
+                <input type="number" name="daysAvailable" min="1" required value="<%= simulation.daysAvailable %>">
+
+                <label style="font-weight: 600; font-size: 14px;">Nivel de dificultad</label>
+                <select name="difficulty" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;">
+                    <option value="facil" <%= simulation.difficulty === 'facil' ? 'selected' : '' %>>Fácil (x0.85)</option>
+                    <option value="media" <%= simulation.difficulty === 'media' ? 'selected' : '' %>>Media (x1.0)</option>
+                    <option value="dificil" <%= simulation.difficulty === 'dificil' ? 'selected' : '' %>>Difícil (x1.35)</option>
+                </select>
+
+                <button type="submit" class="btn-success" style="background-color: #6b46c1;">Simular Carga de Estudio</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
