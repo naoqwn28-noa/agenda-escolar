@@ -9,6 +9,7 @@
 body {
     background-color: #f4f7f6;
     color: #333;
+    overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -18,12 +19,13 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 20px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 .notebook-card {
     background: #ffffff;
-    padding: 40px;
+    padding: 36px 28px;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     width: 100%;
@@ -119,7 +121,7 @@ body {
 
 .dashboard-header {
     background-color: #ffffff;
-    padding: 20px 40px;
+    padding: 16px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -129,14 +131,14 @@ body {
 }
 
 .dashboard-header h1 {
-    font-size: 22px;
+    font-size: 21px;
     color: #333;
 }
 
 .user-info {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
@@ -157,12 +159,12 @@ body {
 }
 
 .btn-logout {
-    padding: 8px 15px;
+    padding: 8px 14px;
     background-color: #dc3545;
     color: white;
     border-radius: 5px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     transition: background-color 0.3s;
 }
@@ -172,39 +174,41 @@ body {
 }
 
 .dashboard-main {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 18px;
 }
 
 .task-section {
     background: #ffffff;
-    padding: 30px;
+    padding: 28px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .task-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     color: #333;
 }
 
 .task-form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 30px;
+    gap: 14px;
+    margin-bottom: 24px;
 }
 
-.task-form input {
-    padding: 10px;
+.task-form input,
+.task-form select {
+    padding: 10px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
+    width: 100%;
 }
 
 .btn-success {
-    padding: 10px;
+    padding: 10px 14px;
     background-color: #28a745;
     color: white;
     border: none;
@@ -227,6 +231,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 15px;
     border-bottom: 1px solid #eee;
 }
@@ -235,15 +240,22 @@ body {
     border-bottom: none;
 }
 
+.task-details {
+    min-width: 0;
+    flex: 1;
+}
+
 .task-details strong {
     font-size: 16px;
     color: #333;
+    word-break: break-word;
 }
 
 .task-details p {
     font-size: 14px;
     color: #666;
     margin: 4px 0;
+    word-break: break-word;
 }
 
 .task-details small {
@@ -321,6 +333,52 @@ body {
 }
 
 /* =========================================================
+   ADAPTABILIDAD MÓVIL Y TABLET (Responsive)
+   ========================================================= */
+@media (max-width: 768px) {
+    .dashboard-header {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-header h1 {
+        font-size: 19px;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .dashboard-main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .task-section {
+        padding: 18px 16px;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .notebook-btn {
+        width: 100% !important;
+        max-width: 360px;
+        padding: 24px 20px !important;
+    }
+}
+
+/* =========================================================
    MODO OSCURO (activado mediante cookie agenda_tema = 'dark')
    ========================================================= */
 body.tema-dark {
@@ -361,7 +419,9 @@ body.tema-dark .task-item {
     border-bottom-color: #2a3142;
 }
 
-body.tema-dark .task-form input {
+body.tema-dark .task-form input,
+body.tema-dark .task-form select,
+body.tema-dark input[type="text"] {
     background-color: #242b3b;
     color: #f1f5f9;
     border-color: #3b455e;
